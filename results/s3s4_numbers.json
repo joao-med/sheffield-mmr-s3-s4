@@ -1,0 +1,15 @@
+{
+ "city_cov": 83.8,
+ "S3S4_children": 641,
+ "S3S4_not_full": 230,
+ "S3S4_cov": 64.1,
+ "rest_cov": 86.0,
+ "share_children": 10.1,
+ "share_not_full": 22.4,
+ "n_lsoa": 16,
+ "corr_cov_minority": -0.68,
+ "corr_cov_income": -0.8,
+ "corr_cov_noeng": -0.17,
+ "corr_cov_5plus": -0.8,
+ "corr_cov_depchild": -0.78
+}

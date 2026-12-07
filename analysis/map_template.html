@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MMR coverage and deprivation, Sheffield neighbourhoods</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>html,body{height:100%;margin:0;font:13px/1.35 system-ui,Segoe UI,Arial,sans-serif}#map{height:100%}
+.panel{position:absolute;z-index:1000;background:#fff;padding:10px 12px;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+#ctl{top:10px;right:10px;width:300px}#ctl h4{margin:0 0 6px;font-size:13px}#ctl label{display:block;margin:2px 0;cursor:pointer}
+#leg{bottom:24px;left:10px;font-size:12px}.sw{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:middle;border:1px solid #666}
+#q{width:100%;box-sizing:border-box;padding:4px;margin:6px 0}.dlab{font-size:13px;font-weight:800;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}#pie{bottom:24px;right:10px;width:270px;font-size:11px;max-height:70vh;overflow:auto}#pie svg{display:block;margin:4px auto}#pie td{padding:1px 6px 1px 0}.lab{background:rgba(255,255,255,.8);font-size:11px;font-weight:600;padding:0 3px;white-space:nowrap}
+.tg{float:right;margin-left:10px;border:1px solid #999;background:#f4f4f4;border-radius:4px;width:24px;height:22px;line-height:18px;font-size:16px;cursor:pointer;padding:0}#ctl h4{display:flex;justify-content:space-between;align-items:center}.note{color:#555;font-size:11px;margin-top:6px}table.t td{padding:1px 6px 1px 0}</style></head><body><div id="map"></div>
+<div class="panel" id="ctl"><h4><span>Sheffield neighbourhoods (LSOA)</span><button class="tg" id="tg1" title="Hide or show this panel">&minus;</button></h4><div id="body1"><div id="radios"></div>
+<label><input type="checkbox" id="pr" checked> GP practices (circle size = children in cohort)</label>
+<label><input type="checkbox" id="dd" checked> Postcode district boundaries and names (S1, S2, ...)</label>
+<label><input type="checkbox" id="pl"> Neighbourhood names (MSOA)</label><div class="note" id="plnote" style="display:none;margin:0 0 4px 20px">Zoom in to see the names (they would overlap at this level).</div>
+<input id="q" list="names" placeholder="Search a district, neighbourhood or practice"><datalist id="names"></datalist>
+<div class="note">Coverage by LSOA is an estimate: the mean coverage of the practices where residents are registered, weighted by patients. Practices with fewer than 30 children are dashed and left out of the estimate. District coverage pools the practices located in each postcode district (practice location, not residence), including practices with few children; district boundaries are approximate. Hover an area for detail; click it to see its ethnic composition as a pie chart; zoom with the wheel.</div></div></div>
+<div class="panel" id="pie" style="display:none"><button class="tg" id="pieclose" title="Close">&times;</button><div id="piebody"></div></div>
+<div class="panel" id="leg"><button class="tg" id="tg2" title="Hide or show the legend">&minus;</button><div id="legbody"></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const GEO=__GEO__,CFG=__CFG__,PRAC=__PRAC__,LAB=__LAB__,DIST=__DIST__;let key='cov';const ETH=[['White British','#9aa5b1'],['Other White (incl. Irish, Roma, Traveller)','#5d6d7e'],['Pakistani','#e67e22'],['Bangladeshi','#f4d03f'],['Other Asian (Indian, Chinese, other)','#8e5a3c'],['Black (African, Caribbean, other)','#6c3483'],['Mixed or multiple','#2e86c1'],['Arab and other ethnic group','#17a589']];
+const map=L.map('map').setView([53.40,-1.47],11);
+var gray=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxNativeZoom:16,maxZoom:19}).addTo(map);
+var osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19});
+L.control.layers({'Light grey base (Esri)':gray,'Street base (OpenStreetMap)':osm},null,{position:'bottomright'}).addTo(map);
+function colour(k,v){if(v===null||v===undefined||isNaN(v))return '#ddd';var b=CFG[k].breaks,p=CFG[k].pal;for(var i=0;i<5;i++){if(v<b[i+1])return p[i];}return p[4];}
+function fmt(v,s){return (v===null||v===undefined||isNaN(v))?'n/a':v+(s===undefined?'%':s);}
+function sty(f){if(key==='dist')return {fillColor:'#fff',fillOpacity:0,color:'#999',weight:.3};return {fillColor:colour(key,f.properties[key]),fillOpacity:.78,color:'#555',weight:.4};}
+function pieSVG(v,c,s){var tot=v.reduce(function(a,b){return a+b;},0),r=s/2,a0=-Math.PI/2,o='<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'">';
+ v.forEach(function(x,i){if(x<=0)return;var fr=x/tot;if(fr>=0.9999){o+='<circle cx="'+r+'" cy="'+r+'" r="'+r+'" fill="'+c[i]+'"/>';return;}var a1=a0+fr*2*Math.PI,x0=r+r*Math.cos(a0),y0=r+r*Math.sin(a0),x1=r+r*Math.cos(a1),y1=r+r*Math.sin(a1);
+  o+='<path d="M'+r+','+r+' L'+x0+','+y0+' A'+r+','+r+' 0 '+(fr>0.5?1:0)+' 1 '+x1+','+y1+' Z" fill="'+c[i]+'" stroke="#fff" stroke-width="1"><title>'+ETH[i][0]+': '+(fr*100).toFixed(1)+'%</title></path>';a0=a1;});return o+'</svg>';}
+var sel=null;
+function showPie(p,l){if(sel)poly.resetStyle(sel);sel=l;l.setStyle({weight:2.5,color:'#000'});var v=p.eth,t=v.reduce(function(a,b){return a+b;},0),h='<b>'+p.place+'</b><br>'+p.lsoa+' ('+p.code+'), district '+p.dist+'<br>Ethnic group of residents (Census 2021), '+t+' people'+pieSVG(v,ETH.map(function(e){return e[1];}),120)+'<table>';
+ ETH.forEach(function(e,i){h+='<tr><td><span class=sw style="background:'+e[1]+'"></span></td><td>'+e[0]+'</td><td style="text-align:right">'+(v[i]/t*100).toFixed(1)+'%</td></tr>';});
+ document.getElementById('piebody').innerHTML=h+'</table>';document.getElementById('pie').style.display='block';}
+var poly=L.geoJSON(GEO,{style:sty,onEachFeature:function(f,l){var p=f.properties;
+ l.bindTooltip('<b>'+p.place+'</b><br>'+p.lsoa+' ('+p.code+'), postcode district '+p.dist+'<table class=t><tr><td>Coverage estimate</td><td>'+fmt(p.cov)+'</td></tr><tr><td>Income deprivation score x100</td><td>'+fmt(p.inc,'')+'</td></tr><tr><td>Black residents</td><td>'+fmt(p.black)+'</td></tr><tr><td>No English-speaking adult (households)</td><td>'+fmt(p.noeng)+'</td></tr><tr><td>Muslim residents</td><td>'+fmt(p.muslim)+'</td></tr><tr><td>Residents aged 0 to 4</td><td>'+fmt(p.k04)+'</td></tr><tr><td>Households with 5+ people</td><td>'+fmt(p.hh5)+'</td></tr><tr><td>Households with dependent children</td><td>'+fmt(p.dk)+'</td></tr><tr><td>Residents</td><td>'+p.pop+'</td></tr></table>',{sticky:true});
+ l.on('mouseover',function(){l.setStyle({weight:2,color:'#000'});});l.on('mouseout',function(){if(l!==sel)poly.resetStyle(l);});l.on('click',function(){showPie(p,l);});}}).addTo(map);
+function dsty(f){var p=f.properties;if(key==='dist')return {fill:true,fillColor:colour('dist',p.cov),fillOpacity:.8,color:'#000',weight:1.6};return {fill:false,color:'#222',weight:1.6};}
+var dpoly=L.geoJSON(DIST,{style:dsty,onEachFeature:function(f,l){var p=f.properties;
+ l.bindTooltip('<b>'+p.d+'</b><br>'+(p.prac?p.prac+' practice'+(p.prac>1?'s':'')+', '+p.kids+' children in the 2024/25 cohort<br>Two doses + booster: <b>'+fmt(p.cov)+'</b> (practices pooled)<br>One dose by 18 months: '+fmt(p.cov18)+'<br>Not fully vaccinated: '+p.nfv+'<br>Lowest practice: '+p.low:'No GP practice located in this district'),{sticky:true});
+ l.on('click',function(){var b=l.getBounds();map.fitBounds(b,{maxZoom:14});l.bindPopup('<b>'+p.d+'</b><br>'+(p.list?p.list.split('; ').join('<br>'):'No practices')).openPopup();});}}).addTo(map);
+var dlabs=L.layerGroup();DIST.features.forEach(function(f){var c=L.geoJSON(f).getBounds().getCenter();dlabs.addLayer(L.marker(c,{interactive:false,icon:L.divIcon({className:'',html:'<span class="dlab">'+f.properties.d+'</span>',iconSize:null})}));});dlabs.addTo(map);
+var pg=L.layerGroup().addTo(map);
+PRAC.forEach(function(r){if(!r.lat)return;var small=r.den!==null&&r.den<30;
+ var c=L.circleMarker([r.lat,r.lon],{radius:Math.max(4,Math.sqrt(r.den||9)*0.9),fillColor:colour('cov',r.cov),fillOpacity:.95,color:'#000',weight:small?1:1.6,dashArray:small?'3 2':null});
+ c.bindPopup('<b>'+r.n+'</b><br>'+r.pc+' ('+r.c+')<br>Two doses + booster at 5y: <b>'+fmt(r.cov)+'</b><br>One dose by 18 months: '+fmt(r.cov18)+'<br>Children in cohort 2024/25: '+r.den+(small?' (under 30, not used in the analysis)':'')+'<br>Catchment income deprivation score x100: '+fmt(Math.round(r.inc*1000)/10,'')+'<br>Catchment Black residents: '+fmt(r.black)+'<br>Households with no English-speaking adult: '+fmt(r.noeng));pg.addLayer(c);});
+var labs=L.layerGroup();LAB.forEach(function(x){labs.addLayer(L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:'<span class="lab">'+x.p+'</span>',iconSize:null})}));});
+function legend(){var b=CFG[key].breaks,p=CFG[key].pal,h='<b>'+CFG[key].title+'</b><br>';for(var i=0;i<5;i++)h+='<div><span class=sw style="background:'+p[i]+'"></span>'+(CFG[key].labels?CFG[key].labels[i]:b[i]+' to '+b[i+1])+'</div>';
+ h+='<div style="margin-top:4px"><span class=sw style="background:#ddd"></span>no estimate</div><div class=note>'+(CFG[key].labels?'Fixed classes; 95% is the target.':'Classes are quintiles of the 343 LSOAs.')+'</div>';document.getElementById('legbody').innerHTML=h;}
+function setKey(k){key=k;poly.setStyle(sty);dpoly.setStyle(dsty);legend();}
+var rd=document.getElementById('radios');Object.keys(CFG).forEach(function(k,i){var d=document.createElement('label');d.innerHTML='<input type=radio name=m '+(i==0?'checked':'')+'> '+CFG[k].title;d.firstChild.onchange=function(){setKey(k);};rd.appendChild(d);});
+document.getElementById('dd').onchange=function(e){if(e.target.checked){dpoly.addTo(map);dlabs.addTo(map);}else{map.removeLayer(dpoly);map.removeLayer(dlabs);}};
+document.getElementById('pieclose').onclick=function(){document.getElementById('pie').style.display='none';if(sel){poly.resetStyle(sel);sel=null;}};
+document.getElementById('pr').onchange=function(e){e.target.checked?pg.addTo(map):map.removeLayer(pg);};
+function syncLabs(){var want=document.getElementById('pl').checked,show=want&&map.getZoom()>=14;if(show&&!map.hasLayer(labs))labs.addTo(map);if(!show&&map.hasLayer(labs))map.removeLayer(labs);document.getElementById('plnote').style.display=(want&&!show)?'block':'none';}
+document.getElementById('pl').onchange=syncLabs;map.on('zoomend',syncLabs);
+var dl=document.getElementById('names'),idx={};LAB.forEach(function(x){idx[x.p]=[x.lat,x.lon,13];});PRAC.forEach(function(r){if(r.lat)idx[r.n]=[r.lat,r.lon,16];});DIST.features.forEach(function(f){var c=L.geoJSON(f).getBounds().getCenter();idx['District '+f.properties.d]=[c.lat,c.lng,13];});
+Object.keys(idx).sort().forEach(function(n){var o=document.createElement('option');o.value=n;dl.appendChild(o);});
+document.getElementById('q').onchange=function(e){var t=idx[e.target.value];if(t)map.flyTo([t[0],t[1]],t[2]);};
+function wire(btn,body){var b=document.getElementById(btn),d=document.getElementById(body);b.onclick=function(){var hide=d.style.display!=='none';d.style.display=hide?'none':'';b.innerHTML=hide?'+':'&minus;';};}
+wire('tg1','body1');wire('tg2','legbody');
+if(window.innerWidth<900){document.getElementById('tg1').click();document.getElementById('tg2').click();}
+legend();
+</script></body></html>

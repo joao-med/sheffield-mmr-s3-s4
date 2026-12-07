@@ -1,0 +1,25 @@
+outcome,exposure,quintile,children,risk_%,RD_pp,RR,lo,hi
+"MMR1 by 18 months, 4 cohorts",Income deprivation,1,4386,5.0,0.0,1.0,,
+"MMR1 by 18 months, 4 cohorts",Income deprivation,5,5614,20.6,15.6,4.09,3.17,5.29
+"MMR1 by 18 months, 4 cohorts",Income deprivation,excess,1507,56.6,,,,
+"MMR1 by 18 months, 4 cohorts",% Black,1,3238,6.0,0.0,1.0,,
+"MMR1 by 18 months, 4 cohorts",% Black,5,5505,21.4,15.4,3.56,2.63,4.81
+"MMR1 by 18 months, 4 cohorts",% Black,excess,1281,48.1,,,,
+"MMR1 by 18 months, 4 cohorts",% households no English adult,1,3498,6.3,0.0,1.0,,
+"MMR1 by 18 months, 4 cohorts",% households no English adult,5,5571,21.1,14.8,3.33,2.5,4.43
+"MMR1 by 18 months, 4 cohorts",% households no English adult,excess,1207,45.3,,,,
+"MMR1 by 18 months, 4 cohorts",% Muslim,1,3664,6.3,0.0,1.0,,
+"MMR1 by 18 months, 4 cohorts",% Muslim,5,5833,21.2,14.9,3.35,2.57,4.36
+"MMR1 by 18 months, 4 cohorts",% Muslim,excess,1210,45.5,,,,
+"2 MMR + booster at 5y, 4 cohorts",Income deprivation,1,4826,8.3,0.0,1.0,,
+"2 MMR + booster at 5y, 4 cohorts",Income deprivation,5,6482,26.3,18.0,3.16,2.11,4.75
+"2 MMR + booster at 5y, 4 cohorts",Income deprivation,excess,1973,48.1,,,,
+"2 MMR + booster at 5y, 4 cohorts",% Black,1,3741,7.5,0.0,1.0,,
+"2 MMR + booster at 5y, 4 cohorts",% Black,5,6138,29.3,21.9,3.92,3.19,4.82
+"2 MMR + booster at 5y, 4 cohorts",% Black,excess,2190,53.3,,,,
+"2 MMR + booster at 5y, 4 cohorts",% households no English adult,1,3917,8.5,0.0,1.0,,
+"2 MMR + booster at 5y, 4 cohorts",% households no English adult,5,6120,27.9,19.4,3.28,2.6,4.15
+"2 MMR + booster at 5y, 4 cohorts",% households no English adult,excess,1930,47.0,,,,
+"2 MMR + booster at 5y, 4 cohorts",% Muslim,1,4153,8.2,0.0,1.0,,
+"2 MMR + booster at 5y, 4 cohorts",% Muslim,5,6520,27.0,18.9,3.3,2.68,4.06
+"2 MMR + booster at 5y, 4 cohorts",% Muslim,excess,2010,48.9,,,,

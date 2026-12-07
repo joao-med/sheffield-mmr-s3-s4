@@ -1,0 +1,36 @@
+{
+ "gap_mean_others": 7.51,
+ "gap_sd_others": 1.13,
+ "gap_z_2015": -6.0,
+ "coh_n": 80607,
+ "coh_inc": 9766,
+ "coh_pct": 12.1,
+ "coh_inc_repl": 10271,
+ "coh_pct_repl": 12.7,
+ "practices_listed": 74,
+ "practices_with_exposure": 73,
+ "practices_lt30": 8,
+ "children_lt30": 174,
+ "children_all": 6336,
+ "den_min": 9,
+ "den_median": 80,
+ "den_max": 202,
+ "share_sheffield_lsoa_median": 99.1,
+ "share_sheffield_lsoa_min": 74.4,
+ "closed_rows": 4205,
+ "n_main": 66,
+ "A_coef": [
+  -47.0,
+  -57.7,
+  -36.3
+ ],
+ "A_R2": 0.55,
+ "cooks_flagged_A": 5,
+ "SII": [
+  26.5,
+  20.6,
+  32.5
+ ],
+ "min_cov_main": 59.1,
+ "max_cov_main": 98.0
+}

@@ -12,7 +12,14 @@ Run example: `python analysis/01_download.py .`, then the numbered scripts. Pyth
 
 ## AI statement
 
-This repository was built with Claude Code (Sonnet 5.5) in a human-in-the-loop process. Claude Code wrote the scripts (data download, processing, analyses), produced the tables, figures and maps, and drafted the summary and this README. The author set the research question and the focus (S3 and S4), chose the variables, and reviewed the outputs.
+This repository was built with Claude Code (Anthropic), in a human-in-the-loop process.
+
+Claude Code was used to:
+- write the scripts that download the open data, process it and run the analyses (practice and district coverage, neighbourhood estimates, Poisson risk models);
+- produce the tables, figures and maps;
+- draft the summary (`S3_S4_resumo.md`) and this README, including the methods and the data source links.
+
+The human author set the research question and the focus (S3 and S4), chose the variables and the structure of the analysis, and reviewed the outputs and requested changes at each step. Methods and decisions were checked against the code by the author.
 
 This is not a peer-reviewed analysis. It is prone to error and open to revision.
 

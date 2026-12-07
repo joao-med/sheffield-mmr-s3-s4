@@ -10,6 +10,19 @@ Open-data analysis for SMP466 Critical Reflections in Global Health (Part 2). Pu
 Run example: `python analysis/01_download.py .`, then the numbered scripts. Python 3 with pandas, numpy, geopandas, matplotlib, statsmodels, requests.
 
 
+## AI statement
+
+This repository was built with Claude Code (Anthropic), in a human-in-the-loop process.
+
+Claude Code was used to:
+- write the scripts that download the open data, process it and run the analyses (practice and district coverage, neighbourhood estimates, Poisson risk models);
+- produce the tables, figures and maps;
+- draft the summary (`S3_S4_resumo.md`) and this README, including the methods and the data source links.
+
+The human author set the research question and the focus (S3 and S4), chose the variables and the structure of the analysis, and reviewed the outputs and requested changes at each step. Methods and decisions were checked against the code by the author.
+
+This is not a peer-reviewed analysis. It is prone to error and open to revision.
+
 ## Methods
 
 Outcomes are two measures from OHID Fingertips, 2024/25, one count and one denominator per GP practice:
